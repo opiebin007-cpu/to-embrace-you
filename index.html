@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1914">
+  <title>为了抱住你 · 追光行（六关完整版）</title>
+  <link rel="stylesheet" href="./styles.css?v=9">
+</head>
+<body>
+  <div id="app" class="app">
+    <div class="stage-shell">
+      <div class="arena-wrap">
+        <canvas id="runner-canvas" width="960" height="540" aria-label="为了抱住你 六关跑酷画布"></canvas>
+
+        <!-- Runner Top HUD -->
+        <div id="runner-hud" class="runner-hud hidden">
+          <div class="hud-left">
+            <div id="hud-hearts" class="hud-hearts"></div>
+            <span id="hud-act" class="hud-act">第一关 · 翻涌沼泽</span>
+          </div>
+
+          <div class="hud-center">
+            <div id="progress-track" class="progress-track">
+              <div id="progress-fill" class="progress-fill"></div>
+              <span id="progress-marker" class="progress-marker">✦</span>
+            </div>
+            <div id="resonance-wrap" class="resonance-wrap hidden">
+              <span class="res-label">暖光共鸣</span>
+              <div class="resonance-bar">
+                <div id="resonance-fill" class="resonance-fill"></div>
+              </div>
+            </div>
+            <span id="endless-dist" class="endless-dist hidden">0 m</span>
+          </div>
+
+          <div class="hud-right">
+            <div class="coin-pill" title="已收集金币">
+              <span class="coin-dot"></span>
+              <span id="hud-coins">0</span>
+            </div>
+            <div class="score-box">
+              <span id="hud-score" class="hud-score">0</span>
+              <span id="hud-combo" class="hud-combo hidden">连击 x0</span>
+            </div>
+            <button id="btn-audio" class="mini-btn" type="button" aria-pressed="false" title="声音开关">♪</button>
+            <button id="btn-menu" class="mini-btn" type="button" title="返回六关地图">☰</button>
+          </div>
+        </div>
+
+        <div id="runner-whisper" class="runner-whisper hidden"></div>
+
+        <!-- Mobile Floating Corner Controls (Bottom-Left Jump, Bottom-Right Shield + Slash) -->
+        <section id="touch-deck" class="touch-deck hidden" aria-label="手机触控区">
+          <button class="rhythm-btn jump-pad" data-action="jump" type="button">
+            <strong>跳跃</strong>
+            <small>二段跳</small>
+          </button>
+          <div class="right-pads">
+            <button class="rhythm-btn shield-pad" data-action="shield" type="button">
+              <strong>举盾</strong>
+              <small>弹反</small>
+            </button>
+            <button id="btn-slash" class="rhythm-btn slash-pad" data-action="slash" type="button">
+              <strong>挥剑</strong>
+              <small>破障</small>
+            </button>
+          </div>
+        </section>
+
+        <!-- In-Arena Seamless Cutscene Player (inherits mobile forced-landscape automatically) -->
+        <div id="cutscene-layer" class="cutscene-layer hidden" aria-label="过关剧情动画">
+          <video id="cutscene-video-a" class="cutscene-video" playsinline webkit-playsinline x5-playsinline="true" x5-video-player-type="h5" preload="auto"></video>
+          <video id="cutscene-video-b" class="cutscene-video" playsinline webkit-playsinline x5-playsinline="true" x5-video-player-type="h5" preload="auto"></video>
+          <div class="cutscene-top">
+            <span id="cutscene-badge" class="cutscene-badge">交锋 · 1/2</span>
+            <div class="cutscene-controls">
+              <button id="btn-cutscene-unmute" class="cutscene-pill hidden" type="button">轻触开启原声 🔊</button>
+              <button id="btn-cutscene-skip" class="cutscene-pill" type="button">跳过过场 ⏭</button>
+            </div>
+          </div>
+          <div class="cutscene-bottom">
+            <p id="cutscene-caption" class="cutscene-caption"></p>
+            <div class="cutscene-progress"><div id="cutscene-progress-fill" class="cutscene-progress-fill"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desktop Key Guide -->
+      <footer class="desktop-guide">
+        <span><kbd>空格</kbd>/<kbd>W</kbd> 跳跃（可二段跳）</span>
+        <span><kbd>J</kbd>/<kbd>D</kbd> 挥剑破障</span>
+        <span><kbd>K</kbd>/<kbd>S</kbd> 举盾（瞬按<strong>完美弹反</strong> Boss 攻击）</span>
+      </footer>
+    </div>
+
+    <!-- Title & 6-Stage World Map Overlay -->
+    <section id="title-screen" class="overlay title-screen">
+      <div class="title-bg">
+        <img class="title-forest" src="./assets/bg/forest.webp" alt="">
+        <div class="title-shade"></div>
+      </div>
+      <div class="title-layout">
+        <div class="title-hero-col">
+          <div class="title-heroes">
+            <img class="hero-ahe" src="./assets/sprites/ahe_run_0.webp?v=6" alt="阿禾">
+          </div>
+          <p class="eyebrow">TO EMBRACE YOU · 六重试炼闯关</p>
+          <h1>为了抱住你 · 追光行</h1>
+          <p class="lead">
+            面向前路奔跑、跳跃、挥剑破除地形障壁、用丈夫的盾牌弹反六大试炼 Boss。<br>
+            穿过风雪后，走进树根圣所抱住孩子。
+          </p>
+
+          <div id="title-dedication" class="dedication-pill hidden">
+            <strong id="title-dedication-to"></strong>
+            <span id="title-dedication-msg"></span>
+          </div>
+
+          <div class="title-actions">
+            <button id="btn-start-journey" class="primary-btn" type="button">从第一关出发 →</button>
+            <button id="btn-title-audio" class="ghost-btn" type="button">声音：关闭</button>
+          </div>
+        </div>
+
+        <div class="map-col">
+          <p class="map-heading">六重试炼地图（任意关卡均可直接挑战）</p>
+          <div id="stages-grid" class="stages-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage Clear / Retry Modal -->
+    <section id="result-modal" class="overlay modal-overlay hidden">
+      <div class="modal-card">
+        <p id="res-eyebrow" class="eyebrow">STAGE CLEAR</p>
+        <h2 id="res-title">试炼通过！</h2>
+        <div id="res-stars" class="stars-row">✦ ✦ ✦</div>
+        <p id="res-desc" class="modal-desc"></p>
+        <div id="res-stats" class="stats-grid"></div>
+        <div class="modal-actions">
+          <button id="btn-next-stage" class="primary-btn" type="button">前往下一关 →</button>
+          <button id="btn-replay-cutscene" class="secondary-btn hidden" type="button">重看本关过场 🎬</button>
+          <button id="btn-restart" class="secondary-btn" type="button">再战本关</button>
+          <button id="btn-practice-stage" class="ghost-btn" type="button">本关无尽练手</button>
+          <button id="btn-to-title" class="ghost-btn" type="button">返回六关地图</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Epilogue Commemorative Postcard Modal (after Stage 6 + Sanctuary) -->
+    <section id="gift-modal" class="overlay modal-overlay hidden">
+      <div class="gift-card">
+        <button id="btn-gift-close" class="close-btn" type="button" aria-label="返回">×</button>
+        <div class="gift-img-wrap">
+          <img src="./assets/bg/embrace_end.webp" alt="为了抱住你">
+        </div>
+        <div class="gift-body">
+          <p class="eyebrow dark">AT LAST, IN MY ARMS · 六关通关纪念</p>
+          <h2>终于，抱住你</h2>
+          <p id="gift-summary" class="run-summary"></p>
+          <div class="gift-letter">
+            <strong id="gift-to">致 勇敢又温柔的你：</strong>
+            <p id="gift-msg">原来我走过的一切漫长与颠簸，都是为了稳稳抱住你。</p>
+            <span id="gift-from">—— 一直陪伴在旁的盾牌</span>
+          </div>
+          <div class="gift-btns">
+            <button id="btn-save-postcard" class="primary-btn full" type="button">保存纪念明信片 (PNG)</button>
+            <div class="gift-sub-btns">
+              <button id="btn-replay-embrace" class="outline-btn" type="button">重看拥抱动画 🎬</button>
+              <button id="btn-customize-toggle" class="outline-btn" type="button">定制礼物链接</button>
+              <button id="btn-gift-title" class="outline-btn" type="button">返回六关地图</button>
+            </div>
+          </div>
+          <form id="gift-form" class="gift-form hidden">
+            <input id="in-to" type="text" maxlength="24" placeholder="写给谁（To）">
+            <input id="in-from" type="text" maxlength="24" placeholder="落款（From）">
+            <textarea id="in-msg" rows="2" maxlength="90" placeholder="专属寄语"></textarea>
+            <button class="primary-btn full" type="submit">生成并复制专属链接</button>
+            <p id="copy-status" class="copy-status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./src/main.js?v=8"></script></script></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+raw_sprites/
+raw_bg/
+tools/
+.DS_Store
+*.log
+*.zip
+__pycache__/

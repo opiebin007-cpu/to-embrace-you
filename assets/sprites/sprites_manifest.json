@@ -1,0 +1,222 @@
+{
+  "ahe_run_0": {
+    "width": 154,
+    "height": 256,
+    "bytes": 46768
+  },
+  "ahe_run_1": {
+    "width": 102,
+    "height": 256,
+    "bytes": 36358
+  },
+  "ahe_run_2": {
+    "width": 131,
+    "height": 256,
+    "bytes": 43762
+  },
+  "ahe_run_3": {
+    "width": 136,
+    "height": 256,
+    "bytes": 46052
+  },
+  "ahe_jump": {
+    "width": 191,
+    "height": 256,
+    "bytes": 54098
+  },
+  "ahe_shield": {
+    "width": 161,
+    "height": 256,
+    "bytes": 52750
+  },
+  "ahe_slash": {
+    "width": 201,
+    "height": 256,
+    "bytes": 57008
+  },
+  "slime_idle": {
+    "width": 300,
+    "height": 360,
+    "bytes": 37978
+  },
+  "slime_attack": {
+    "width": 267,
+    "height": 360,
+    "bytes": 36138
+  },
+  "slime_hurt": {
+    "width": 291,
+    "height": 360,
+    "bytes": 39358
+  },
+  "red_idle": {
+    "width": 261,
+    "height": 360,
+    "bytes": 33590
+  },
+  "red_attack": {
+    "width": 250,
+    "height": 360,
+    "bytes": 28730
+  },
+  "red_hurt": {
+    "width": 332,
+    "height": 360,
+    "bytes": 35964
+  },
+  "chalk_idle": {
+    "width": 294,
+    "height": 360,
+    "bytes": 30806
+  },
+  "chalk_attack": {
+    "width": 331,
+    "height": 360,
+    "bytes": 30692
+  },
+  "chalk_hurt": {
+    "width": 287,
+    "height": 360,
+    "bytes": 35046
+  },
+  "syrup_idle": {
+    "width": 338,
+    "height": 360,
+    "bytes": 44146
+  },
+  "syrup_attack": {
+    "width": 297,
+    "height": 360,
+    "bytes": 36400
+  },
+  "syrup_hurt": {
+    "width": 281,
+    "height": 360,
+    "bytes": 34916
+  },
+  "crystal_idle": {
+    "width": 242,
+    "height": 360,
+    "bytes": 43072
+  },
+  "crystal_attack": {
+    "width": 320,
+    "height": 360,
+    "bytes": 45026
+  },
+  "crystal_hurt": {
+    "width": 235,
+    "height": 360,
+    "bytes": 43062
+  },
+  "storm_idle": {
+    "width": 231,
+    "height": 360,
+    "bytes": 33458
+  },
+  "storm_attack": {
+    "width": 241,
+    "height": 360,
+    "bytes": 31590
+  },
+  "storm_hurt": {
+    "width": 225,
+    "height": 360,
+    "bytes": 30972
+  },
+  "obs_swamp": {
+    "width": 153,
+    "height": 220,
+    "bytes": 19846
+  },
+  "obs_crimson": {
+    "width": 104,
+    "height": 220,
+    "bytes": 10710
+  },
+  "obs_chalk": {
+    "width": 108,
+    "height": 220,
+    "bytes": 10700
+  },
+  "obs_amber": {
+    "width": 85,
+    "height": 220,
+    "bytes": 11536
+  },
+  "obs_helix": {
+    "width": 135,
+    "height": 220,
+    "bytes": 18706
+  },
+  "obs_storm": {
+    "width": 136,
+    "height": 220,
+    "bytes": 12666
+  },
+  "prop_geyser": {
+    "width": 68,
+    "height": 180,
+    "bytes": 16750
+  },
+  "prop_crimson_spike": {
+    "width": 57,
+    "height": 128,
+    "bytes": 9754
+  },
+  "prop_caramel_drip": {
+    "width": 55,
+    "height": 128,
+    "bytes": 10648
+  },
+  "prop_helix_platform": {
+    "width": 203,
+    "height": 96,
+    "bytes": 25654
+  },
+  "prop_crystal_float": {
+    "width": 104,
+    "height": 128,
+    "bytes": 16048
+  },
+  "prop_ice_mirror": {
+    "width": 66,
+    "height": 128,
+    "bytes": 10142
+  },
+  "prop_warm_orb": {
+    "width": 84,
+    "height": 112,
+    "bytes": 14298
+  },
+  "proj_chalk_disc": {
+    "width": 106,
+    "height": 112,
+    "bytes": 15978
+  },
+  "proj_acid_glob": {
+    "width": 111,
+    "height": 112,
+    "bytes": 17674
+  },
+  "proj_crimson_disc": {
+    "width": 112,
+    "height": 112,
+    "bytes": 18598
+  },
+  "proj_caramel_glob": {
+    "width": 113,
+    "height": 112,
+    "bytes": 18650
+  },
+  "proj_x_crystal": {
+    "width": 111,
+    "height": 112,
+    "bytes": 15678
+  },
+  "proj_mirror_shard": {
+    "width": 92,
+    "height": 112,
+    "bytes": 16402
+  }
+}
