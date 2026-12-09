@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#0b1914">
   <title>为了抱住你 · 追光行（六关完整版）</title>
-  <link rel="stylesheet" href="./styles.css?v=9">
+  <link rel="stylesheet" href="./styles.css?v=35">
 </head>
 <body>
   <div id="app" class="app">
@@ -18,6 +18,13 @@
           <div class="hud-left">
             <div id="hud-hearts" class="hud-hearts"></div>
             <span id="hud-act" class="hud-act">第一关 · 翻涌沼泽</span>
+            <div class="warmth-bar" title="暖光能量（满格触发限时金色无敌护盾）">
+              <div id="warmth-fill" class="warmth-fill"></div>
+              <span class="warmth-label-row">
+                <span class="warmth-crest" aria-hidden="true">✦</span>
+                <span id="warmth-label" class="warmth-label">暖光</span>
+              </span>
+            </div>
           </div>
 
           <div class="hud-center">
@@ -36,7 +43,7 @@
 
           <div class="hud-right">
             <div class="coin-pill" title="已收集金币">
-              <span class="coin-dot"></span>
+              <img class="coin-icon" src="./assets/sprites/prop_warmth_coin.webp?v13" alt="" aria-hidden="true">
               <span id="hud-coins">0</span>
             </div>
             <div class="score-box">
@@ -48,7 +55,54 @@
           </div>
         </div>
 
+        <!-- Zelda-Style Gilded Boss Health / Resonance Bar -->
+        <div id="boss-hud" class="boss-hud hidden" aria-live="polite">
+          <div class="boss-hud-head">
+            <span class="boss-hud-ornament" aria-hidden="true">❖</span>
+            <span id="boss-hud-name" class="boss-hud-name"></span>
+            <span id="boss-hud-tag" class="boss-hud-tag">试炼主宰</span>
+            <span class="boss-hud-ornament" aria-hidden="true">❖</span>
+          </div>
+          <div class="boss-bar-frame">
+            <span class="boss-bar-cap" aria-hidden="true">◆</span>
+            <div class="boss-bar-track">
+              <div id="boss-bar-trail" class="boss-bar-trail"></div>
+              <div id="boss-bar-fill" class="boss-bar-fill"></div>
+              <div id="boss-bar-notches" class="boss-bar-notches"></div>
+            </div>
+            <span class="boss-bar-cap" aria-hidden="true">◆</span>
+          </div>
+          <div id="boss-hud-meta" class="boss-hud-meta"></div>
+        </div>
+
         <div id="runner-whisper" class="runner-whisper hidden"></div>
+
+        <!-- Pre-game 4s Cinematic Black-Screen Chapter Card -->
+        <div id="chapter-banner" class="chapter-banner hidden" aria-hidden="true">
+          <div class="chapter-card-inner">
+            <p id="chapter-eyebrow" class="chapter-eyebrow"></p>
+            <div class="chapter-divider" aria-hidden="true"></div>
+            <h2 id="chapter-title" class="chapter-title"></h2>
+            <p id="chapter-quote" class="chapter-quote"></p>
+            <p class="chapter-skip-hint">轻触画面或按任意键跳过</p>
+          </div>
+        </div>
+
+        <!-- Zelda-Style Cinematic Boss Entrance Ribbon -->
+        <div id="boss-intro-banner" class="boss-intro-banner hidden" aria-hidden="true">
+          <div class="boss-letterbox boss-letterbox-top"></div>
+          <div class="boss-letterbox boss-letterbox-bottom"></div>
+          <div class="boss-ribbon">
+            <p id="boss-intro-eyebrow" class="boss-intro-eyebrow"></p>
+            <div class="boss-intro-rule" aria-hidden="true">
+              <span class="rule-line"></span>
+              <span class="rule-diamond">◆</span>
+              <span class="rule-line"></span>
+            </div>
+            <h2 id="boss-intro-name" class="boss-intro-name"></h2>
+            <p id="boss-intro-sub" class="boss-intro-sub"></p>
+          </div>
+        </div>
 
         <!-- Mobile Floating Corner Controls (Bottom-Left Jump, Bottom-Right Shield + Slash) -->
         <section id="touch-deck" class="touch-deck hidden" aria-label="手机触控区">
@@ -94,8 +148,64 @@
       </footer>
     </div>
 
+    <!-- Full-Bleed Storybook Launch Cover Screen -->
+    <section id="launch-screen" class="overlay launch-screen" aria-label="游戏启动封面">
+      <div class="launch-bg">
+        <img class="launch-keyart" src="./assets/bg/cover_keyart.webp?v15" alt="">
+        <div class="launch-vignette"></div>
+        <canvas id="launch-fx" class="launch-fx" width="960" height="540" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="launch-top-bar">
+        <span id="launch-save-badge" class="launch-save-badge hidden"></span>
+        <button id="btn-launch-audio" class="mini-btn launch-audio-btn" type="button" aria-pressed="false" title="声音开关">♩</button>
+      </div>
+
+      <div class="launch-content">
+        <div class="launch-hero">
+          <p class="launch-eyebrow">TO EMBRACE YOU · 追光绘本动作旅途</p>
+          <h1 class="launch-title">为了抱住你 · 追光行</h1>
+          <div class="launch-rule" aria-hidden="true">
+            <span class="rule-line"></span>
+            <span class="rule-diamond">◆</span>
+            <span class="rule-line"></span>
+          </div>
+          <p class="launch-subtitle">穿过六重风浪与风雪，只为稳稳抱住你。</p>
+          <div id="launch-dedication" class="launch-dedication hidden"></div>
+        </div>
+
+        <div class="launch-bottom">
+          <div id="launch-loader" class="launch-loader" aria-live="polite">
+            <div class="launch-load-track">
+              <div id="launch-load-fill" class="launch-load-fill"></div>
+            </div>
+            <p id="launch-load-text" class="launch-load-text">正在展开六重绘本画卷… 0%</p>
+          </div>
+
+          <div id="launch-actions" class="launch-actions hidden">
+            <div class="launch-mode-row">
+              <button id="btn-mode-story" class="launch-mode-btn story" type="button">
+                <span class="mode-kicker">STORY MODE · 六章完整旅途</span>
+                <strong>剧情模式</strong>
+                <small>六重试炼 · Boss 决战 · 过场动画</small>
+              </button>
+              <button id="btn-mode-endless" class="launch-mode-btn endless" type="button">
+                <span class="mode-kicker">ENDLESS MODE · 极限追光</span>
+                <strong>无尽模式</strong>
+                <small>任选六大秘境 · 无限奔跑冲榜</small>
+              </button>
+            </div>
+            <div class="launch-sub-row">
+              <button id="btn-launch-gallery" class="launch-link-btn" type="button">记忆画廊 ✦</button>
+              <span class="launch-key-hint">按 Enter 立即进入剧情模式</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Title & 6-Stage World Map Overlay -->
-    <section id="title-screen" class="overlay title-screen">
+    <section id="title-screen" class="overlay title-screen hidden">
       <div class="title-bg">
         <img class="title-forest" src="./assets/bg/forest.webp" alt="">
         <div class="title-shade"></div>
@@ -103,7 +213,7 @@
       <div class="title-layout">
         <div class="title-hero-col">
           <div class="title-heroes">
-            <img class="hero-ahe" src="./assets/sprites/ahe_run_0.webp?v=6" alt="阿禾">
+            <img class="hero-ahe" src="./assets/sprites/ahe_run_0.webp?v=6" alt="小琳">
           </div>
           <p class="eyebrow">TO EMBRACE YOU · 六重试炼闯关</p>
           <h1>为了抱住你 · 追光行</h1>
@@ -119,12 +229,20 @@
 
           <div class="title-actions">
             <button id="btn-start-journey" class="primary-btn" type="button">从第一关出发 →</button>
+            <button id="btn-open-gallery" class="ghost-btn gallery-entry-btn" type="button">记忆画廊 ✦</button>
             <button id="btn-title-audio" class="ghost-btn" type="button">声音：关闭</button>
+            <button id="btn-back-launch" class="ghost-btn" type="button">← 返回启动封面</button>
           </div>
         </div>
 
         <div class="map-col">
-          <p class="map-heading">六重试炼地图（任意关卡均可直接挑战）</p>
+          <div class="map-header-row">
+            <div class="mode-switcher" role="tablist" aria-label="玩法模式">
+              <button id="tab-mode-story" class="mode-tab active" data-mode="story" type="button">剧情模式</button>
+              <button id="tab-mode-endless" class="mode-tab" data-mode="endless" type="button">无尽模式</button>
+            </div>
+            <p id="map-heading" class="map-heading">六重试炼地图（任意关卡均可直接挑战）</p>
+          </div>
           <div id="stages-grid" class="stages-grid"></div>
         </div>
       </div>
@@ -182,8 +300,28 @@
         </div>
       </div>
     </section>
+
+    <!-- Storybook Memory Gallery Modal (Cutscenes + Bestiary + Postcard) -->
+    <section id="gallery-modal" class="overlay modal-overlay hidden" aria-label="追光记忆画廊">
+      <div class="gallery-card">
+        <button id="btn-gallery-close" class="close-btn" type="button" aria-label="关闭画廊">×</button>
+        <div class="gallery-header">
+          <p class="eyebrow">ADVENTURE LOG · 追光手记</p>
+          <div class="gallery-head-row">
+            <h2>追光记忆画廊</h2>
+            <span id="gallery-progress" class="gallery-progress">已点亮 0 / 6 关 · 0 / 18 ✦</span>
+          </div>
+          <div class="gallery-tabs" role="tablist">
+            <button class="gallery-tab active" data-gallery-tab="cutscenes" type="button" role="tab">过场记忆 🎬</button>
+            <button class="gallery-tab" data-gallery-tab="bestiary" type="button" role="tab">试炼图鉴 ✦</button>
+            <button class="gallery-tab" data-gallery-tab="postcard" type="button" role="tab">纪念明信片 ✉</button>
+          </div>
+        </div>
+        <div id="gallery-body" class="gallery-body"></div>
+      </div>
+    </section>
   </div>
 
-  <script type="module" src="./src/main.js?v=8"></script></script></script>
+  <script type="module" src="./src/main.js?v=35"></script>
 </body>
 </html>
