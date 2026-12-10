@@ -3,8 +3,8 @@
  * Differentiated 6-stage traps, terrain gimmicks, Boss attack patterns & Stage 6 Resonance climax.
  */
 
-import { BEAT_SEC } from '../engine/rhythm-audio.js?v=35';
-import { GROUND_Y } from '../game/world.js?v=35';
+import { BEAT_SEC } from '../engine/rhythm-audio.js?v=37';
+import { GROUND_Y } from '../game/world.js?v=37';
 
 function overlap(a, b) {
   return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;

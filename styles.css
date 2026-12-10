@@ -1929,6 +1929,33 @@ body.is-mobile-ui .gift-body {
   pointer-events: auto;
 }
 
+.cutscene-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.92;
+  filter: brightness(0.76);
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.cutscene-poster.dimmed {
+  opacity: 0.25;
+}
+
+.cutscene-poster.fallback-kenburns {
+  opacity: 0.96;
+  filter: brightness(0.88);
+  animation: cutsceneKenBurns 4.8s ease-in-out forwards;
+}
+
+@keyframes cutsceneKenBurns {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.08) translate(-1%, -0.6%); }
+}
+
 .cutscene-video {
   position: absolute;
   inset: 0;
@@ -1938,11 +1965,65 @@ body.is-mobile-ui .gift-body {
   opacity: 0;
   transition: opacity 0.28s ease;
   pointer-events: none;
-  background: #050a08;
+  background: transparent;
 }
 
 .cutscene-video.active {
   opacity: 1;
+}
+
+.cutscene-center {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.cutscene-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(10, 22, 17, 0.84);
+  border: 1px solid rgba(232, 202, 137, 0.5);
+  color: #fae7bc;
+  font-size: 13px;
+  letter-spacing: 0.6px;
+  backdrop-filter: blur(4px);
+}
+
+.cutscene-spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(232, 202, 137, 0.28);
+  border-top-color: #ffe8a6;
+  animation: cutsceneSpin 0.85s linear infinite;
+}
+
+@keyframes cutsceneSpin {
+  to { transform: rotate(360deg); }
+}
+
+.cutscene-play-btn {
+  pointer-events: auto;
+  padding: 11px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 238, 178, 0.9);
+  background: linear-gradient(155deg, rgba(240, 212, 144, 0.96) 0%, rgba(196, 146, 66, 0.96) 100%);
+  color: #20170c;
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(232, 202, 137, 0.45);
 }
 
 .cutscene-top {

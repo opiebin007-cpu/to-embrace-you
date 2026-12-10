@@ -205,7 +205,7 @@ export class RhythmAudio {
     this.windSource = null;
     this.windFilter = null;
     this.windGain = null;
-    this.enabled = false;
+    this.enabled = true;
     this.ducked = false;
     this.biome = 'swamp';
     this.lastStep = -1;
@@ -219,7 +219,7 @@ export class RhythmAudio {
     this.launchAudio.preload = 'auto';
     this.launchAudio.volume = 0;
     this.launchTargetVol = 0.62;
-    this.launchWanted = false;
+    this.launchWanted = true;
     this._launchFadeRaf = 0;
 
     document.addEventListener('visibilitychange', () => {
@@ -371,107 +371,138 @@ export class RhythmAudio {
     return impulse;
   }
 
-  async enable() {
-    if (!this.ctx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return false;
-      this.ctx = new AC();
+  _initGraph() {
+    if (this.ctx) return true;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    this.ctx = new AC();
 
-      this.compressor = this.ctx.createDynamicsCompressor();
-      this.compressor.threshold.value = -14;
-      this.compressor.knee.value = 18;
-      this.compressor.ratio.value = 5;
-      this.compressor.attack.value = 0.004;
-      this.compressor.release.value = 0.16;
-      this.compressor.connect(this.ctx.destination);
+    this.compressor = this.ctx.createDynamicsCompressor();
+    this.compressor.threshold.value = -14;
+    this.compressor.knee.value = 18;
+    this.compressor.ratio.value = 5;
+    this.compressor.attack.value = 0.004;
+    this.compressor.release.value = 0.16;
+    this.compressor.connect(this.ctx.destination);
 
-      // Stereo acoustic hall reverb
-      this.reverb = this.ctx.createConvolver();
-      this.reverb.buffer = this._buildHallImpulse(1.85);
-      this.reverb.connect(this.compressor);
+    // Stereo acoustic hall reverb
+    this.reverb = this.ctx.createConvolver();
+    this.reverb.buffer = this._buildHallImpulse(1.85);
+    this.reverb.connect(this.compressor);
 
-      // BGM master bus -> micro-duck gain -> warm lowpass -> dry + stereo hall reverb
-      this.bgmBus = this.ctx.createGain();
-      this.bgmBus.gain.value = 0.48;
+    // BGM master bus -> micro-duck gain -> warm lowpass -> dry + stereo hall reverb
+    this.bgmBus = this.ctx.createGain();
+    this.bgmBus.gain.value = 0.48;
 
-      this.bgmDuckGain = this.ctx.createGain();
-      this.bgmDuckGain.gain.value = 1.0;
-      this.bgmBus.connect(this.bgmDuckGain);
+    this.bgmDuckGain = this.ctx.createGain();
+    this.bgmDuckGain.gain.value = 1.0;
+    this.bgmBus.connect(this.bgmDuckGain);
 
-      this.bgmToneFilter = this.ctx.createBiquadFilter();
-      this.bgmToneFilter.type = 'lowpass';
-      this.bgmToneFilter.frequency.value = 4600;
-      this.bgmToneFilter.Q.value = 0.6;
-      this.bgmDuckGain.connect(this.bgmToneFilter);
+    this.bgmToneFilter = this.ctx.createBiquadFilter();
+    this.bgmToneFilter.type = 'lowpass';
+    this.bgmToneFilter.frequency.value = 4600;
+    this.bgmToneFilter.Q.value = 0.6;
+    this.bgmDuckGain.connect(this.bgmToneFilter);
 
-      this.bgmDryGain = this.ctx.createGain();
-      this.bgmDryGain.gain.value = 0.78;
-      this.bgmToneFilter.connect(this.bgmDryGain);
-      this.bgmDryGain.connect(this.compressor);
+    this.bgmDryGain = this.ctx.createGain();
+    this.bgmDryGain.gain.value = 0.78;
+    this.bgmToneFilter.connect(this.bgmDryGain);
+    this.bgmDryGain.connect(this.compressor);
 
-      this.bgmWetGain = this.ctx.createGain();
-      this.bgmWetGain.gain.value = 0.42;
-      this.bgmToneFilter.connect(this.bgmWetGain);
-      this.bgmWetGain.connect(this.reverb);
+    this.bgmWetGain = this.ctx.createGain();
+    this.bgmWetGain.gain.value = 0.42;
+    this.bgmToneFilter.connect(this.bgmWetGain);
+    this.bgmWetGain.connect(this.reverb);
 
-      // SFX bus -> dry compressor + subtle space send
-      this.sfxBus = this.ctx.createGain();
-      this.sfxBus.gain.value = 0.74;
-      this.sfxBus.connect(this.compressor);
+    // SFX bus -> dry compressor + subtle space send
+    this.sfxBus = this.ctx.createGain();
+    this.sfxBus.gain.value = 0.74;
+    this.sfxBus.connect(this.compressor);
 
-      this.sfxWetSend = this.ctx.createGain();
-      this.sfxWetSend.gain.value = 0.1;
-      this.sfxBus.connect(this.sfxWetSend);
-      this.sfxWetSend.connect(this.reverb);
+    this.sfxWetSend = this.ctx.createGain();
+    this.sfxWetSend.gain.value = 0.1;
+    this.sfxBus.connect(this.sfxWetSend);
+    this.sfxWetSend.connect(this.reverb);
 
-      // Dedicated punch/impact bus -> soft-clip analog saturation -> compressor
-      this.impactBus = this.ctx.createGain();
-      this.impactBus.gain.value = 0.86;
+    // Dedicated punch/impact bus -> soft-clip analog saturation -> compressor
+    this.impactBus = this.ctx.createGain();
+    this.impactBus.gain.value = 0.86;
 
-      this.impactShaper = this.ctx.createWaveShaper();
-      this.impactShaper.curve = this._makeSoftClipCurve(2.2);
-      this.impactShaper.oversample = '2x';
+    this.impactShaper = this.ctx.createWaveShaper();
+    this.impactShaper.curve = this._makeSoftClipCurve(2.2);
+    this.impactShaper.oversample = '2x';
 
-      this.impactBus.connect(this.impactShaper);
-      this.impactShaper.connect(this.compressor);
+    this.impactBus.connect(this.impactShaper);
+    this.impactShaper.connect(this.compressor);
 
-      this.impactWetSend = this.ctx.createGain();
-      this.impactWetSend.gain.value = 0.11;
-      this.impactShaper.connect(this.impactWetSend);
-      this.impactWetSend.connect(this.reverb);
+    this.impactWetSend = this.ctx.createGain();
+    this.impactWetSend.gain.value = 0.11;
+    this.impactShaper.connect(this.impactWetSend);
+    this.impactWetSend.connect(this.reverb);
 
-      // Shared 2.5s white noise buffer for percussion, SFX, and looping blizzard wind
-      const noiseLen = Math.floor(this.ctx.sampleRate * 2.5);
-      this.noiseBuffer = this.ctx.createBuffer(1, noiseLen, this.ctx.sampleRate);
-      const data = this.noiseBuffer.getChannelData(0);
-      for (let i = 0; i < noiseLen; i += 1) {
-        data[i] = Math.random() * 2 - 1;
-      }
-
-      // Continuous blizzard ambient wind loop (modulated via setWindLevel)
-      this.windSource = this.ctx.createBufferSource();
-      this.windSource.buffer = this.noiseBuffer;
-      this.windSource.loop = true;
-
-      this.windFilter = this.ctx.createBiquadFilter();
-      this.windFilter.type = 'bandpass';
-      this.windFilter.frequency.value = 420;
-      this.windFilter.Q.value = 2.4;
-
-      this.windGain = this.ctx.createGain();
-      this.windGain.gain.value = 0.0001;
-
-      this.windSource.connect(this.windFilter);
-      this.windFilter.connect(this.windGain);
-      this.windGain.connect(this.compressor);
-      this.windSource.start();
+    // Shared 2.5s white noise buffer for percussion, SFX, and looping blizzard wind
+    const noiseLen = Math.floor(this.ctx.sampleRate * 2.5);
+    this.noiseBuffer = this.ctx.createBuffer(1, noiseLen, this.ctx.sampleRate);
+    const data = this.noiseBuffer.getChannelData(0);
+    for (let i = 0; i < noiseLen; i += 1) {
+      data[i] = Math.random() * 2 - 1;
     }
-    if (this.ctx.state === 'suspended') await this.ctx.resume();
+
+    // Continuous blizzard ambient wind loop (modulated via setWindLevel)
+    this.windSource = this.ctx.createBufferSource();
+    this.windSource.buffer = this.noiseBuffer;
+    this.windSource.loop = true;
+
+    this.windFilter = this.ctx.createBiquadFilter();
+    this.windFilter.type = 'bandpass';
+    this.windFilter.frequency.value = 420;
+    this.windFilter.Q.value = 2.4;
+
+    this.windGain = this.ctx.createGain();
+    this.windGain.gain.value = 0.0001;
+
+    this.windSource.connect(this.windFilter);
+    this.windFilter.connect(this.windGain);
+    this.windGain.connect(this.compressor);
+    this.windSource.start();
+    return true;
+  }
+
+  async enable(allowAutoplay = false) {
     this.enabled = true;
+    this._initGraph();
+    if (this.ctx && this.ctx.state === 'suspended') {
+      const res = this.ctx.resume().catch(() => {});
+      if (!allowAutoplay) await Promise.race([res, new Promise((r) => setTimeout(r, 80))]);
+    }
     if (this.launchWanted && !document.hidden) {
-      await this.startLaunchBgm(450);
+      await this.startLaunchBgm(480);
     }
     return true;
+  }
+
+  async tryAutoplayLaunch() {
+    this.enabled = true;
+    this.launchWanted = true;
+    this._initGraph();
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+    if (!document.hidden) {
+      return this.startLaunchBgm(550);
+    }
+    return false;
+  }
+
+  unlockFromGesture() {
+    if (!this.enabled) return;
+    this._initGraph();
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+    if (this.launchWanted && !document.hidden && this.launchAudio && this.launchAudio.paused) {
+      this.startLaunchBgm(360);
+    }
   }
 
   async toggle() {

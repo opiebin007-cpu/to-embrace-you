@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#0b1914">
   <title>为了抱住你 · 追光行（六关完整版）</title>
-  <link rel="stylesheet" href="./styles.css?v=35">
+  <link rel="stylesheet" href="./styles.css?v=37">
 </head>
 <body>
   <div id="app" class="app">
@@ -50,7 +50,7 @@
               <span id="hud-score" class="hud-score">0</span>
               <span id="hud-combo" class="hud-combo hidden">连击 x0</span>
             </div>
-            <button id="btn-audio" class="mini-btn" type="button" aria-pressed="false" title="声音开关">♪</button>
+            <button id="btn-audio" class="mini-btn" type="button" aria-pressed="true" title="声音开关">♪</button>
             <button id="btn-menu" class="mini-btn" type="button" title="返回六关地图">☰</button>
           </div>
         </div>
@@ -124,8 +124,16 @@
 
         <!-- In-Arena Seamless Cutscene Player (inherits mobile forced-landscape automatically) -->
         <div id="cutscene-layer" class="cutscene-layer hidden" aria-label="过关剧情动画">
-          <video id="cutscene-video-a" class="cutscene-video" playsinline webkit-playsinline x5-playsinline="true" x5-video-player-type="h5" preload="auto"></video>
-          <video id="cutscene-video-b" class="cutscene-video" playsinline webkit-playsinline x5-playsinline="true" x5-video-player-type="h5" preload="auto"></video>
+          <img id="cutscene-poster" class="cutscene-poster" alt="" aria-hidden="true">
+          <video id="cutscene-video-a" class="cutscene-video" playsinline webkit-playsinline x-webkit-airplay="allow" x5-playsinline="true" x5-video-player-type="h5" x5-video-orientation="landscape" x5-video-player-fullscreen="false" preload="metadata"></video>
+          <video id="cutscene-video-b" class="cutscene-video" playsinline webkit-playsinline x-webkit-airplay="allow" x5-playsinline="true" x5-video-player-type="h5" x5-video-orientation="landscape" x5-video-player-fullscreen="false" preload="metadata"></video>
+          <div id="cutscene-center" class="cutscene-center">
+            <div id="cutscene-status" class="cutscene-status hidden" aria-live="polite">
+              <span class="cutscene-spinner" aria-hidden="true"></span>
+              <span id="cutscene-status-text">绘本过场加载中…</span>
+            </div>
+            <button id="btn-cutscene-play" class="cutscene-play-btn hidden" type="button">▶ 轻触播放本关过场</button>
+          </div>
           <div class="cutscene-top">
             <span id="cutscene-badge" class="cutscene-badge">交锋 · 1/2</span>
             <div class="cutscene-controls">
@@ -158,7 +166,7 @@
 
       <div class="launch-top-bar">
         <span id="launch-save-badge" class="launch-save-badge hidden"></span>
-        <button id="btn-launch-audio" class="mini-btn launch-audio-btn" type="button" aria-pressed="false" title="声音开关">♩</button>
+        <button id="btn-launch-audio" class="mini-btn launch-audio-btn" type="button" aria-pressed="true" title="声音开关">♪</button>
       </div>
 
       <div class="launch-content">
@@ -230,7 +238,7 @@
           <div class="title-actions">
             <button id="btn-start-journey" class="primary-btn" type="button">从第一关出发 →</button>
             <button id="btn-open-gallery" class="ghost-btn gallery-entry-btn" type="button">记忆画廊 ✦</button>
-            <button id="btn-title-audio" class="ghost-btn" type="button">声音：关闭</button>
+            <button id="btn-title-audio" class="ghost-btn" type="button">声音：开启</button>
             <button id="btn-back-launch" class="ghost-btn" type="button">← 返回启动封面</button>
           </div>
         </div>
@@ -322,6 +330,6 @@
     </section>
   </div>
 
-  <script type="module" src="./src/main.js?v=35"></script>
+  <script type="module" src="./src/main.js?v=37"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
  * Cycles ahe_run_0..3, ahe_jump, ahe_shield, and ahe_slash cleanly.
  */
 
-import { GROUND_Y } from './world.js?v=35';
+import { GROUND_Y } from './world.js?v=37';
 
 const GRAVITY = 1980;
 const JUMP_VY = -675;

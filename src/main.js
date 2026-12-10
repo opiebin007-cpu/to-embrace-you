@@ -2,15 +2,15 @@
  * Main Entry for 《为了抱住你 · 追光行》 Complete 6-Stage Edition
  */
 
-import { AssetStore } from './engine/assets.js?v=35';
-import { CutscenePlayer } from './engine/cutscene.js?v=35';
-import { RunnerInput } from './engine/input.js?v=35';
-import { RhythmAudio } from './engine/rhythm-audio.js?v=35';
-import { WorldRenderer } from './game/world.js?v=35';
-import { Runner } from './game/runner.js?v=35';
-import { CoinSystem } from './game/coins.js?v=35';
-import { STAGES } from './stages/stages-meta.js?v=35';
-import { StageEngine } from './stages/stage-engine.js?v=35';
+import { AssetStore } from './engine/assets.js?v=37';
+import { CutscenePlayer } from './engine/cutscene.js?v=37';
+import { RunnerInput } from './engine/input.js?v=37';
+import { RhythmAudio } from './engine/rhythm-audio.js?v=37';
+import { WorldRenderer } from './game/world.js?v=37';
+import { Runner } from './game/runner.js?v=37';
+import { CoinSystem } from './game/coins.js?v=37';
+import { STAGES } from './stages/stages-meta.js?v=37';
+import { StageEngine } from './stages/stage-engine.js?v=37';
 
 const $ = (s) => document.querySelector(s);
 const SAVE_KEY = 'embrace_runner_progress_v2';
@@ -28,6 +28,10 @@ const cutscene = new CutscenePlayer({
   layer: $('#cutscene-layer'),
   videoA: $('#cutscene-video-a'),
   videoB: $('#cutscene-video-b'),
+  posterEl: $('#cutscene-poster'),
+  statusEl: $('#cutscene-status'),
+  statusTextEl: $('#cutscene-status-text'),
+  playBtn: $('#btn-cutscene-play'),
   badgeEl: $('#cutscene-badge'),
   captionEl: $('#cutscene-caption'),
   progressFill: $('#cutscene-progress-fill'),
@@ -261,11 +265,8 @@ async function enterFromLaunch(mode = 'story') {
   const tok = launchToken;
   setSelectedMode(mode);
 
-  if (!audio.enabled) {
-    const on = await audio.enable().catch(() => false);
-    updateAudioUi(on);
-  }
   if (audio.enabled) {
+    audio.unlockFromGesture();
     audio.startLaunchBgm(420);
     audio.playGoldenWave();
   }
@@ -452,9 +453,8 @@ async function startStage(index, practice = false) {
   tryLockLandscape();
   audio.stopLaunchBgm(380);
 
-  if (!audio.enabled) {
-    const on = await audio.enable().catch(() => false);
-    updateAudioUi(on);
+  if (audio.enabled) {
+    audio.unlockFromGesture();
   }
 
   await assets.preloadStage(st);
@@ -488,6 +488,10 @@ async function startStage(index, practice = false) {
     $('#runner-hud').classList.remove('hidden');
     $('#touch-deck').classList.remove('hidden');
     updateHud();
+    if (!practice) {
+      if (st.cutscenes) cutscene.preload(st.cutscenes);
+      if (st.embraceCutscenes) cutscene.preload(st.embraceCutscenes);
+    }
   };
 
   if (practice) {
@@ -505,7 +509,7 @@ async function startStage(index, practice = false) {
   }
 }
 
-function playCutsceneSequence(clips, onDone) {
+function playCutsceneSequence(clips, onDone, posterSrc = '') {
   if (!clips || clips.length === 0) {
     onDone();
     return;
@@ -528,6 +532,7 @@ function playCutsceneSequence(clips, onDone) {
 
   cutscene.play(clips, {
     muted: !audio.enabled,
+    poster: posterSrc,
     onFinish: () => {
       audio.setDucked(false);
       onDone();
@@ -555,7 +560,7 @@ function onStormBossDefeated() {
     $('#runner-hud').classList.remove('hidden');
     $('#touch-deck').classList.remove('hidden');
     updateHud();
-  });
+  }, st.bg);
 }
 
 function onStageCleared() {
@@ -572,9 +577,9 @@ function onStageCleared() {
   renderStageMap();
 
   if (st.isStormClimax) {
-    playCutsceneSequence(st.embraceCutscenes, () => showGiftModal());
+    playCutsceneSequence(st.embraceCutscenes, () => showGiftModal(), './assets/bg/embrace_end.webp');
   } else {
-    playCutsceneSequence(st.cutscenes, () => showResultModal(true, stars));
+    playCutsceneSequence(st.cutscenes, () => showResultModal(true, stars), st.bg);
   }
 }
 
@@ -685,10 +690,9 @@ function openGallery(tab = activeGalleryTab, fromLaunch = null) {
   openModal($('#gallery-modal'));
 }
 
-async function replayFromGallery(clips) {
-  if (!audio.enabled) {
-    const on = await audio.enable().catch(() => false);
-    updateAudioUi(on);
+async function replayFromGallery(clips, posterSrc = '') {
+  if (audio.enabled) {
+    audio.unlockFromGesture();
   }
   closeGallery();
   playCutsceneSequence(clips, () => {
@@ -700,7 +704,7 @@ async function replayFromGallery(clips) {
       audio.startLaunchBgm(500);
     }
     openGallery('cutscenes');
-  });
+  }, posterSrc);
 }
 
 function renderGallery() {
@@ -730,7 +734,7 @@ function renderGallery() {
           <button class="memory-play-btn" type="button">播放过场 (${st.cutscenes.length} 段) ▶</button>
         </div>
       `;
-      card.querySelector('.memory-play-btn').addEventListener('click', () => replayFromGallery(st.cutscenes));
+      card.querySelector('.memory-play-btn').addEventListener('click', () => replayFromGallery(st.cutscenes, st.bg));
       grid.append(card);
     });
 
@@ -752,7 +756,7 @@ function renderGallery() {
         <button class="memory-play-btn" type="button">重温终幕拥抱动画 ▶</button>
       </div>
     `;
-    embraceCard.querySelector('.memory-play-btn').addEventListener('click', () => replayFromGallery(storm.embraceCutscenes));
+    embraceCard.querySelector('.memory-play-btn').addEventListener('click', () => replayFromGallery(storm.embraceCutscenes, './assets/bg/embrace_end.webp'));
     grid.append(embraceCard);
     body.append(grid);
     return;
@@ -1069,7 +1073,7 @@ $('#btn-menu').addEventListener('click', () => {
 $('#btn-next-stage').addEventListener('click', () => startStage(currentStageIdx + 1, false));
 $('#btn-replay-cutscene').addEventListener('click', () => {
   const st = STAGES[currentStageIdx];
-  playCutsceneSequence(st.cutscenes, () => showResultModal(true, lastResultStars));
+  playCutsceneSequence(st.cutscenes, () => showResultModal(true, lastResultStars), st.bg);
 });
 $('#btn-restart').addEventListener('click', () => startStage(currentStageIdx, practiceMode));
 $('#btn-practice-stage').addEventListener('click', () => startStage(currentStageIdx, true));
@@ -1119,7 +1123,7 @@ $('#btn-gift-title').addEventListener('click', () => {
 
 $('#btn-replay-embrace').addEventListener('click', () => {
   const st = STAGES[5];
-  playCutsceneSequence(st.embraceCutscenes, () => showGiftModal(openedGiftFromGallery));
+  playCutsceneSequence(st.embraceCutscenes, () => showGiftModal(openedGiftFromGallery), './assets/bg/embrace_end.webp');
 });
 
 $('#btn-save-postcard').addEventListener('click', exportPostcardPng);
@@ -1210,33 +1214,27 @@ async function boot() {
   applyDedication();
   renderStageMap();
   updateLaunchSaveBadge();
+  updateAudioUi(true);
   requestAnimationFrame(frame);
 
-  // Attempt quiet autoplay of launch BGM; unlock cleanly on very first gesture anywhere on cover
-  audio.launchWanted = true;
-  audio.enable().then((ok) => {
-    if (ok) updateAudioUi(true);
-  }).catch(() => {});
+  // Music is default ON: attempt immediate autoplay; capture-phase gesture unlocks if browser restricts autoplay
+  audio.tryAutoplayLaunch().catch(() => {});
 
-  const launchEl = $('#launch-screen');
-  const unlockLaunchAudio = async (e) => {
-    if (state !== 'LAUNCH' && state !== 'TITLE') return;
+  const unlockFromGesture = (e) => {
+    if (!audio.enabled) return;
     if (e.target && e.target.closest && e.target.closest('#btn-launch-audio, #btn-title-audio, #btn-audio')) return;
-    if (!audio.enabled) {
-      const ok = await audio.enable().catch(() => false);
-      updateAudioUi(ok);
-    } else if (audio.launchWanted && audio.launchAudio && audio.launchAudio.paused) {
-      audio.startLaunchBgm(420);
-    }
-    if (audio.enabled && (!audio.launchAudio || !audio.launchAudio.paused)) {
-      window.removeEventListener('pointerdown', unlockLaunchAudio);
-      window.removeEventListener('keydown', unlockLaunchAudio);
+    audio.unlockFromGesture();
+    const ctxReady = audio.ctx && audio.ctx.state === 'running';
+    const bgmReady = !audio.launchWanted || (audio.launchAudio && !audio.launchAudio.paused);
+    if (ctxReady && bgmReady) {
+      window.removeEventListener('pointerdown', unlockFromGesture, true);
+      window.removeEventListener('touchstart', unlockFromGesture, true);
+      window.removeEventListener('keydown', unlockFromGesture, true);
     }
   };
-  if (launchEl) {
-    window.addEventListener('pointerdown', unlockLaunchAudio, { passive: true });
-    window.addEventListener('keydown', unlockLaunchAudio, { passive: true });
-  }
+  window.addEventListener('pointerdown', unlockFromGesture, true);
+  window.addEventListener('touchstart', unlockFromGesture, true);
+  window.addEventListener('keydown', unlockFromGesture, true);
 
   const loadFill = $('#launch-load-fill');
   const loadText = $('#launch-load-text');
