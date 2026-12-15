@@ -2,15 +2,15 @@
  * Main Entry for 《为了抱住你 · 追光行》 Complete 6-Stage Edition
  */
 
-import { AssetStore } from './engine/assets.js?v=38';
-import { CutscenePlayer } from './engine/cutscene.js?v=38';
-import { RunnerInput } from './engine/input.js?v=38';
-import { RhythmAudio } from './engine/rhythm-audio.js?v=38';
-import { WorldRenderer } from './game/world.js?v=38';
-import { Runner } from './game/runner.js?v=38';
-import { CoinSystem } from './game/coins.js?v=38';
-import { STAGES } from './stages/stages-meta.js?v=38';
-import { StageEngine } from './stages/stage-engine.js?v=38';
+import { AssetStore } from './engine/assets.js?v=39';
+import { CutscenePlayer } from './engine/cutscene.js?v=39';
+import { RunnerInput } from './engine/input.js?v=39';
+import { RhythmAudio } from './engine/rhythm-audio.js?v=39';
+import { WorldRenderer } from './game/world.js?v=39';
+import { Runner } from './game/runner.js?v=39';
+import { CoinSystem } from './game/coins.js?v=39';
+import { STAGES } from './stages/stages-meta.js?v=39';
+import { StageEngine } from './stages/stage-engine.js?v=39';
 
 const $ = (s) => document.querySelector(s);
 const SAVE_KEY = 'embrace_runner_progress_v2';
@@ -1225,7 +1225,7 @@ async function boot() {
     if (e.target && e.target.closest && e.target.closest('#btn-launch-audio, #btn-title-audio, #btn-audio')) return;
     audio.unlockFromGesture();
     const ctxReady = audio.ctx && audio.ctx.state === 'running';
-    const bgmReady = !audio.launchWanted || (audio.launchAudio && !audio.launchAudio.paused);
+    const bgmReady = !audio.launchWanted || audio.isLaunchPlaying();
     if (ctxReady && bgmReady) {
       window.removeEventListener('pointerdown', unlockFromGesture, true);
       window.removeEventListener('touchstart', unlockFromGesture, true);

@@ -150,6 +150,148 @@ const BIOME_THEMES = {
 };
 
 const semi = (root, st) => root * Math.pow(2, st / 12);
+const midiToFreq = (m) => 440 * Math.pow(2, (m - 69) / 12);
+
+// Original 16-bar Storybook Launch Theme 《追光之约》 (D Major / B Minor, 74 BPM)
+// Felt concert piano + legato strings + warm cello + crystalline celesta sparkles (100% original procedural composition)
+const LAUNCH_THEME = {
+  bpm: 74,
+  bars: [
+    // --- A Section (Bars 0-7): Intimate felt piano & solo cello ---
+    { // Bar 0: Dadd9
+      bass: 38,
+      pad: [50, 57, 64, 66],
+      arp: [50, 57, 64, 66, 69, 64, 66, 69],
+      melody: [[74, 3], null, null, [76, 1], [78, 2], null, [76, 2], null],
+      sparkle: [86, null, null, null, 81, null, null, null],
+    },
+    { // Bar 1: A/C#
+      bass: 37,
+      pad: [49, 57, 64, 69],
+      arp: [49, 57, 64, 69, 73, 69, 64, 57],
+      melody: [[73, 4], null, null, null, [69, 2], null, [73, 2], null],
+      sparkle: null,
+    },
+    { // Bar 2: Bm7(11)
+      bass: 47,
+      pad: [47, 54, 57, 62, 64],
+      arp: [47, 54, 57, 62, 64, 66, 62, 57],
+      melody: [[74, 3], null, null, [76, 1], [78, 2], null, [81, 2], null],
+      sparkle: [86, null, null, null, null, null, 88, null],
+    },
+    { // Bar 3: F#m7
+      bass: 42,
+      pad: [54, 61, 64, 69],
+      arp: [54, 61, 64, 69, 73, 69, 64, 61],
+      melody: [[76, 5], null, null, null, null, [73, 1.5], [74, 1.5], null],
+      sparkle: null,
+    },
+    { // Bar 4: Gmaj7 (Strings & cello softly enter)
+      bass: 43,
+      pad: [55, 62, 66, 71],
+      arp: [55, 62, 66, 71, 74, 71, 66, 62],
+      melody: [[79, 3], null, null, [78, 1], [76, 2], null, [74, 2], null],
+      sparkle: [91, null, null, null, 86, null, null, null],
+      strings: true,
+    },
+    { // Bar 5: D/F#
+      bass: 42,
+      pad: [54, 62, 66, 69],
+      arp: [54, 62, 69, 74, 69, 66, 62, 57],
+      melody: [[78, 4], null, null, null, [74, 2], null, [73, 2], null],
+      sparkle: null,
+      strings: true,
+    },
+    { // Bar 6: Em7(9)
+      bass: 40,
+      pad: [52, 59, 62, 66],
+      arp: [52, 59, 66, 67, 71, 67, 66, 59],
+      melody: [[71, 3], null, null, [73, 1], [74, 2], null, [76, 2], null],
+      sparkle: [88, null, null, null, null, null, 86, null],
+      strings: true,
+    },
+    { // Bar 7: A7sus4 -> A7
+      bass: 45,
+      pad: [57, 64, 67, 73],
+      arp: [57, 64, 67, 74, 64, 69, 73, 67],
+      melody: [[74, 3], null, null, [73, 1], [73, 3], null, null, [69, 1]],
+      sparkle: null,
+      strings: true,
+    },
+    // --- B Section (Bars 8-15): Lush swelling strings, soaring piano & poignant Gm6 turn ---
+    { // Bar 8: Gmaj9
+      bass: 43,
+      pad: [55, 62, 66, 69, 71],
+      arp: [55, 62, 66, 69, 71, 74, 69, 66],
+      melody: [[83, 3], null, null, [81, 1], [78, 2], null, [79, 2], null],
+      sparkle: [91, null, 86, null, 93, null, null, null],
+      strings: true,
+      climax: true,
+    },
+    { // Bar 9: A/G
+      bass: 43,
+      pad: [57, 61, 64, 69],
+      arp: [55, 61, 64, 69, 73, 69, 64, 61],
+      melody: [[81, 4], null, null, null, [76, 2], null, [78, 2], null],
+      sparkle: [88, null, null, null, 85, null, null, null],
+      strings: true,
+      climax: true,
+    },
+    { // Bar 10: F#m7
+      bass: 42,
+      pad: [54, 61, 64, 69],
+      arp: [54, 61, 64, 69, 73, 69, 64, 61],
+      melody: [[81, 3], null, null, [78, 1], [76, 2], null, [74, 2], null],
+      sparkle: [88, null, null, null, null, null, 86, null],
+      strings: true,
+      climax: true,
+    },
+    { // Bar 11: Bm9
+      bass: 47,
+      pad: [47, 54, 57, 61, 62],
+      arp: [47, 54, 61, 62, 66, 69, 66, 61],
+      melody: [[78, 4], null, null, null, [74, 2], null, [76, 2], null],
+      sparkle: [90, null, null, null, 86, null, null, null],
+      strings: true,
+      climax: true,
+    },
+    { // Bar 12: Em9
+      bass: 40,
+      pad: [52, 59, 62, 66, 67],
+      arp: [52, 59, 66, 67, 71, 74, 71, 66],
+      melody: [[79, 3], null, null, [78, 1], [76, 2], null, [74, 2], null],
+      sparkle: [91, null, null, null, 88, null, null, null],
+      strings: true,
+      climax: true,
+    },
+    { // Bar 13: Gm6 (poignant minor subdominant turn)
+      bass: 43,
+      pad: [55, 58, 62, 64],
+      arp: [55, 58, 62, 64, 67, 64, 62, 58],
+      melody: [[79, 3], null, null, [76, 1], [74, 2], null, [70, 2], null],
+      sparkle: [86, null, null, null, 82, null, null, null],
+      strings: true,
+      climax: true,
+    },
+    { // Bar 14: D/A -> Asus4
+      bass: 45,
+      pad: [57, 62, 66, 69],
+      arp: [57, 62, 64, 69, 74, 69, 64, 62],
+      melody: [[69, 2], null, [74, 2], null, [78, 2], null, [76, 2], null],
+      sparkle: [86, null, null, null, 90, null, 88, null],
+      strings: true,
+      climax: true,
+    },
+    { // Bar 15: Dadd9 (peaceful cadence & breath into Bar 0)
+      bass: 38,
+      pad: [50, 57, 64, 66],
+      arp: [50, 57, 64, 66, 69, 74, 69, 66],
+      melody: [[74, 6], null, null, null, null, null, null, null],
+      sparkle: [86, null, 90, null, 93, null, null, null],
+      strings: true,
+    },
+  ],
+};
 
 // Dark minor / Phrygian Battle Theme per biome (instantly replaces cozy exploration theme on Boss spawn)
 const BOSS_ROOTS = {
@@ -214,90 +356,104 @@ export class RhythmAudio {
     this.currentBpm = BPM;
     this.inBossMix = false;
 
-    this.launchAudio = new Audio('./assets/audio/launch_bgm.mp3');
-    this.launchAudio.loop = true;
-    this.launchAudio.preload = 'auto';
-    this.launchAudio.volume = 0;
-    this.launchTargetVol = 0.62;
+    this.launchBus = null;
+    this.launchDryGain = null;
+    this.launchWetGain = null;
+    this.launchTargetVol = 0.72;
     this.launchWanted = true;
-    this._launchFadeRaf = 0;
+    this._launchTimer = 0;
+    this._launchStopTimeout = 0;
+    this._launchNextNoteTime = 0;
+    this._launchStep = 0;
+    this._launchPlaying = false;
 
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
-        if (this.launchAudio && !this.launchAudio.paused) {
-          this.launchAudio.pause();
+        this._stopLaunchScheduler();
+        if (this.launchBus && this.ctx) {
+          this.launchBus.gain.setValueAtTime(0.0001, this.ctx.currentTime);
         }
         if (this.ctx && this.ctx.state === 'running') {
           this.setWindLevel(0);
           this.ctx.suspend().catch(() => {});
         }
       } else {
-        if (this.enabled && this.launchWanted && this.launchAudio && this.launchAudio.paused) {
-          this.launchAudio.play().then(() => this._fadeLaunchAudio(this.launchTargetVol, 420)).catch(() => {});
-        }
         if (this.ctx && this.enabled && this.ctx.state === 'suspended') {
-          this.ctx.resume().catch(() => {});
+          this.ctx.resume().then(() => {
+            if (this.enabled && this.launchWanted && !document.hidden) {
+              this.startLaunchBgm(420);
+            }
+          }).catch(() => {});
+        } else if (this.enabled && this.launchWanted) {
+          this.startLaunchBgm(420);
         }
       }
     });
   }
 
-  _fadeLaunchAudio(targetVol, durationMs = 450, pauseWhenZero = false) {
-    if (!this.launchAudio) return;
-    if (this._launchFadeRaf) {
-      cancelAnimationFrame(this._launchFadeRaf);
-      this._launchFadeRaf = 0;
-    }
-    const audioEl = this.launchAudio;
-    const fromVol = audioEl.volume;
-    const clampedTarget = Math.max(0, Math.min(1, targetVol));
-    if (durationMs <= 16) {
-      audioEl.volume = clampedTarget;
-      if (pauseWhenZero && clampedTarget <= 0.001) audioEl.pause();
-      return;
-    }
-    const startAt = performance.now();
-    const tick = (now) => {
-      const t = Math.min(1, (now - startAt) / durationMs);
-      const ease = 1 - Math.pow(1 - t, 2);
-      audioEl.volume = fromVol + (clampedTarget - fromVol) * ease;
-      if (t < 1) {
-        this._launchFadeRaf = requestAnimationFrame(tick);
-      } else {
-        this._launchFadeRaf = 0;
-        if (pauseWhenZero && clampedTarget <= 0.001) {
-          audioEl.pause();
-        }
-      }
-    };
-    this._launchFadeRaf = requestAnimationFrame(tick);
+  isLaunchPlaying() {
+    return Boolean(this._launchPlaying && this.ctx && this.ctx.state === 'running');
   }
 
   async startLaunchBgm(fadeMs = 500) {
     this.launchWanted = true;
-    if (!this.enabled || document.hidden || !this.launchAudio) return false;
-    try {
-      await this.launchAudio.play();
-      this._fadeLaunchAudio(this.launchTargetVol, fadeMs, false);
-      return true;
-    } catch {
-      return false;
+    if (!this.enabled || document.hidden) return false;
+    if (!this._initGraph() || !this.ctx || !this.launchBus) return false;
+    if (this._launchStopTimeout) {
+      clearTimeout(this._launchStopTimeout);
+      this._launchStopTimeout = 0;
     }
+    if (this.ctx.state === 'suspended') {
+      await Promise.race([
+        this.ctx.resume().catch(() => {}),
+        new Promise((r) => setTimeout(r, 80)),
+      ]);
+    }
+    if (this.ctx.state !== 'running') return false;
+    this._startLaunchScheduler();
+    const now = this.ctx.currentTime;
+    const rampSec = Math.max(0.03, fadeMs / 1000);
+    try {
+      this.launchBus.gain.cancelScheduledValues(now);
+      const cur = Math.max(0.0001, this.launchBus.gain.value);
+      this.launchBus.gain.setValueAtTime(cur, now);
+      this.launchBus.gain.exponentialRampToValueAtTime(this.launchTargetVol, now + rampSec);
+    } catch {
+      this.launchBus.gain.value = this.launchTargetVol;
+    }
+    return true;
   }
 
   stopLaunchBgm(fadeMs = 420) {
     this.launchWanted = false;
-    if (!this.launchAudio) return;
-    if (fadeMs <= 0) {
-      if (this._launchFadeRaf) {
-        cancelAnimationFrame(this._launchFadeRaf);
-        this._launchFadeRaf = 0;
+    if (this._launchStopTimeout) {
+      clearTimeout(this._launchStopTimeout);
+      this._launchStopTimeout = 0;
+    }
+    if (!this.ctx || !this.launchBus || fadeMs <= 0) {
+      this._stopLaunchScheduler();
+      if (this.launchBus && this.ctx) {
+        try {
+          this.launchBus.gain.cancelScheduledValues(this.ctx.currentTime);
+          this.launchBus.gain.setValueAtTime(0.0001, this.ctx.currentTime);
+        } catch {}
       }
-      this.launchAudio.volume = 0;
-      this.launchAudio.pause();
       return;
     }
-    this._fadeLaunchAudio(0, fadeMs, true);
+    const now = this.ctx.currentTime;
+    const rampSec = Math.max(0.04, fadeMs / 1000);
+    try {
+      this.launchBus.gain.cancelScheduledValues(now);
+      const cur = Math.max(0.0001, this.launchBus.gain.value);
+      this.launchBus.gain.setValueAtTime(cur, now);
+      this.launchBus.gain.exponentialRampToValueAtTime(0.0001, now + rampSec);
+    } catch {}
+    this._launchStopTimeout = setTimeout(() => {
+      this._launchStopTimeout = 0;
+      if (!this.launchWanted) {
+        this._stopLaunchScheduler();
+      }
+    }, fadeMs + 45);
   }
 
   _makeSoftClipCurve(drive = 2.2) {
@@ -414,6 +570,20 @@ export class RhythmAudio {
     this.bgmToneFilter.connect(this.bgmWetGain);
     this.bgmWetGain.connect(this.reverb);
 
+    // Launch cover ballad bus -> concert hall stereo space (dry + lush hall reverb)
+    this.launchBus = this.ctx.createGain();
+    this.launchBus.gain.value = 0.0001;
+
+    this.launchDryGain = this.ctx.createGain();
+    this.launchDryGain.gain.value = 0.72;
+    this.launchBus.connect(this.launchDryGain);
+    this.launchDryGain.connect(this.compressor);
+
+    this.launchWetGain = this.ctx.createGain();
+    this.launchWetGain.gain.value = 0.54;
+    this.launchBus.connect(this.launchWetGain);
+    this.launchWetGain.connect(this.reverb);
+
     // SFX bus -> dry compressor + subtle space send
     this.sfxBus = this.ctx.createGain();
     this.sfxBus.gain.value = 0.74;
@@ -497,11 +667,15 @@ export class RhythmAudio {
   unlockFromGesture() {
     if (!this.enabled) return;
     this._initGraph();
+    const startIfWanted = () => {
+      if (this.enabled && this.launchWanted && !document.hidden && !this._launchPlaying) {
+        this.startLaunchBgm(360);
+      }
+    };
     if (this.ctx && this.ctx.state === 'suspended') {
-      this.ctx.resume().catch(() => {});
-    }
-    if (this.launchWanted && !document.hidden && this.launchAudio && this.launchAudio.paused) {
-      this.startLaunchBgm(360);
+      this.ctx.resume().then(startIfWanted).catch(() => {});
+    } else {
+      startIfWanted();
     }
   }
 
@@ -509,7 +683,13 @@ export class RhythmAudio {
     if (this.enabled) {
       this.enabled = false;
       this.setWindLevel(0);
-      this._fadeLaunchAudio(0, 120, true);
+      this._stopLaunchScheduler();
+      if (this.launchBus && this.ctx) {
+        try {
+          this.launchBus.gain.cancelScheduledValues(this.ctx.currentTime);
+          this.launchBus.gain.setValueAtTime(0.0001, this.ctx.currentTime);
+        } catch {}
+      }
       if (this.ctx && this.ctx.state === 'running') await this.ctx.suspend();
       return false;
     }
@@ -1354,5 +1534,254 @@ export class RhythmAudio {
     [261.63, 329.63, 392.0, 523.25, 659.25].forEach((n, i) => {
       this._tone(n, 'sine', 0.14, 3.2, 0.1, null, this.bgmBus, i * 0.13);
     });
+  }
+
+  /* ---------- Original Launch Cover Ballad 《追光之约》 ---------- */
+
+  _scheduleBalladPiano(freq, when, peak, dur, bright = 1.0) {
+    if (!this.ctx || !this.launchBus) return;
+    const lp = this.ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.Q.value = 0.7;
+    lp.frequency.setValueAtTime(Math.min(5200, freq * 5.2 * bright), when);
+    lp.frequency.exponentialRampToValueAtTime(Math.max(480, freq * 2.1), when + Math.min(dur, 1.4));
+
+    const env = this.ctx.createGain();
+    env.gain.setValueAtTime(0.0001, when);
+    env.gain.linearRampToValueAtTime(peak, when + 0.014);
+    env.gain.exponentialRampToValueAtTime(peak * 0.42, when + Math.min(0.45, dur * 0.45));
+    env.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+
+    lp.connect(env);
+    env.connect(this.launchBus);
+
+    // Warm felt-piano body (triangle fundamental + 2nd/3rd harmonics)
+    const o1 = this.ctx.createOscillator();
+    o1.type = 'triangle';
+    o1.frequency.setValueAtTime(freq, when);
+    const g1 = this.ctx.createGain();
+    g1.gain.value = 0.78;
+    o1.connect(g1);
+    g1.connect(lp);
+    o1.start(when);
+    o1.stop(when + dur + 0.04);
+
+    const o2 = this.ctx.createOscillator();
+    o2.type = 'sine';
+    o2.frequency.setValueAtTime(freq * 2, when);
+    const g2 = this.ctx.createGain();
+    g2.gain.setValueAtTime(0.24 * bright, when);
+    g2.gain.exponentialRampToValueAtTime(0.03, when + Math.min(0.85, dur * 0.65));
+    o2.connect(g2);
+    g2.connect(lp);
+    o2.start(when);
+    o2.stop(when + dur + 0.04);
+
+    if (freq < 900) {
+      const o3 = this.ctx.createOscillator();
+      o3.type = 'sine';
+      o3.frequency.setValueAtTime(freq * 3, when);
+      const g3 = this.ctx.createGain();
+      g3.gain.setValueAtTime(0.075 * bright, when);
+      g3.gain.exponentialRampToValueAtTime(0.005, when + Math.min(0.4, dur * 0.4));
+      o3.connect(g3);
+      g3.connect(lp);
+      o3.start(when);
+      o3.stop(when + dur + 0.04);
+    }
+  }
+
+  _scheduleBalladString(freq, when, peak, dur) {
+    if (!this.ctx || !this.launchBus) return;
+    const lp = this.ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.Q.value = 0.65;
+    lp.frequency.setValueAtTime(1250, when);
+    lp.frequency.linearRampToValueAtTime(1880, when + dur * 0.42);
+    lp.frequency.exponentialRampToValueAtTime(920, when + dur);
+
+    const env = this.ctx.createGain();
+    const atk = Math.min(0.75, dur * 0.3);
+    env.gain.setValueAtTime(0.0001, when);
+    env.gain.linearRampToValueAtTime(peak, when + atk);
+    env.gain.linearRampToValueAtTime(peak * 0.72, when + dur * 0.78);
+    env.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+
+    lp.connect(env);
+    env.connect(this.launchBus);
+
+    // Subtle vibrato shared across string voices
+    const lfo = this.ctx.createOscillator();
+    lfo.type = 'sine';
+    lfo.frequency.setValueAtTime(5.1, when);
+    const lfoDepth = this.ctx.createGain();
+    lfoDepth.gain.setValueAtTime(0, when);
+    lfoDepth.gain.linearRampToValueAtTime(4.5, when + atk);
+    lfo.connect(lfoDepth);
+    lfo.start(when);
+    lfo.stop(when + dur + 0.05);
+
+    [-6.5, 0, 6.5].forEach((cents, idx) => {
+      const osc = this.ctx.createOscillator();
+      osc.type = idx === 1 ? 'triangle' : 'sawtooth';
+      osc.frequency.setValueAtTime(freq, when);
+      osc.detune.setValueAtTime(cents, when);
+      lfoDepth.connect(osc.detune);
+
+      const g = this.ctx.createGain();
+      g.gain.value = idx === 1 ? 0.45 : 0.24;
+      osc.connect(g);
+      g.connect(lp);
+      osc.start(when);
+      osc.stop(when + dur + 0.05);
+    });
+  }
+
+  _scheduleBalladCello(freq, when, peak, dur) {
+    if (!this.ctx || !this.launchBus) return;
+    const lp = this.ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.Q.value = 0.8;
+    lp.frequency.setValueAtTime(620, when);
+    lp.frequency.linearRampToValueAtTime(840, when + dur * 0.35);
+    lp.frequency.exponentialRampToValueAtTime(460, when + dur);
+
+    const env = this.ctx.createGain();
+    env.gain.setValueAtTime(0.0001, when);
+    env.gain.linearRampToValueAtTime(peak, when + 0.16);
+    env.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+
+    lp.connect(env);
+    env.connect(this.launchBus);
+
+    const saw = this.ctx.createOscillator();
+    saw.type = 'sawtooth';
+    saw.frequency.setValueAtTime(freq, when);
+    const sg = this.ctx.createGain();
+    sg.gain.value = 0.34;
+    saw.connect(sg);
+    sg.connect(lp);
+    saw.start(when);
+    saw.stop(when + dur + 0.04);
+
+    const tri = this.ctx.createOscillator();
+    tri.type = 'triangle';
+    tri.frequency.setValueAtTime(freq, when);
+    const tg = this.ctx.createGain();
+    tg.gain.value = 0.72;
+    tri.connect(tg);
+    tg.connect(lp);
+    tri.start(when);
+    tri.stop(when + dur + 0.04);
+  }
+
+  _scheduleBalladSparkle(freq, when, peak, dur) {
+    if (!this.ctx || !this.launchBus) return;
+    const env = this.ctx.createGain();
+    env.gain.setValueAtTime(0.0001, when);
+    env.gain.linearRampToValueAtTime(peak, when + 0.008);
+    env.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+    env.connect(this.launchBus);
+
+    const o1 = this.ctx.createOscillator();
+    o1.type = 'sine';
+    o1.frequency.setValueAtTime(freq, when);
+    o1.connect(env);
+    o1.start(when);
+    o1.stop(when + dur + 0.04);
+
+    const o2 = this.ctx.createOscillator();
+    o2.type = 'sine';
+    o2.frequency.setValueAtTime(freq * 2, when);
+    const g2 = this.ctx.createGain();
+    g2.gain.value = 0.22;
+    o2.connect(g2);
+    g2.connect(env);
+    o2.start(when);
+    o2.stop(when + dur + 0.04);
+  }
+
+  _scheduleLaunchStep(step, when) {
+    if (!this.enabled || !this.launchWanted || !this.ctx || !this.launchBus || document.hidden) return;
+    const totalSteps = LAUNCH_THEME.bars.length * 8;
+    const idx = ((step % totalSteps) + totalSteps) % totalSteps;
+    const barIdx = Math.floor(idx / 8);
+    const inBar = idx % 8;
+    const bar = LAUNCH_THEME.bars[barIdx];
+    const eighthSec = 60 / LAUNCH_THEME.bpm / 2;
+    const barSec = eighthSec * 8;
+
+    // Subtle organic timing micro-rubato (up to 9ms)
+    const human = (inBar % 4 === 0) ? 0 : ((idx * 37) % 9) * 0.001;
+
+    // 1. Deep piano bass + warm cello sustain on bar downbeat (and gentle pulse at beat 3 in B climax)
+    if (inBar === 0) {
+      const bassFreq = midiToFreq(bar.bass);
+      this._scheduleBalladPiano(bassFreq, when, bar.climax ? 0.19 : 0.16, barSec * 0.96, 0.78);
+      if (barIdx >= 2) {
+        this._scheduleBalladCello(bassFreq * 2, when + 0.02, bar.climax ? 0.115 : 0.075, barSec * 0.94);
+      }
+      if (bar.strings) {
+        const strPeak = bar.climax ? 0.056 : 0.036;
+        bar.pad.forEach((m, i) => {
+          this._scheduleBalladString(midiToFreq(m), when + i * 0.02, strPeak, barSec * 1.02);
+        });
+      }
+    }
+
+    // 2. Left-hand felt piano broken-chord arpeggio
+    const arpMidi = bar.arp[inBar % bar.arp.length];
+    const arpShape = inBar === 0 ? 1.0 : inBar === 4 ? 0.92 : (inBar % 2 === 1 ? 0.72 : 0.82);
+    const arpPeak = (bar.climax ? 0.092 : 0.078) * arpShape;
+    this._scheduleBalladPiano(midiToFreq(arpMidi), when + human, arpPeak, eighthSec * 2.4, 0.86);
+
+    // 3. Lyrical expressive right-hand melody
+    const melItem = bar.melody[inBar];
+    if (melItem) {
+      const [melMidi, durEighths] = melItem;
+      const melFreq = midiToFreq(melMidi);
+      const melPeak = bar.climax ? 0.165 : 0.14;
+      const melDur = Math.max(0.65, durEighths * eighthSec * 1.15);
+      this._scheduleBalladPiano(melFreq, when + human * 0.5, melPeak, melDur, bar.climax ? 1.08 : 0.96);
+      // Warm lower octave doubling on Chorus (Bars 8-14)
+      if (bar.climax) {
+        this._scheduleBalladPiano(melFreq * 0.5, when + human * 0.5 + 0.008, melPeak * 0.45, melDur * 0.9, 0.82);
+      }
+    }
+
+    // 4. Delicate crystalline celesta overtone sparkles
+    if (bar.sparkle && bar.sparkle[inBar]) {
+      this._scheduleBalladSparkle(midiToFreq(bar.sparkle[inBar]), when + 0.012, 0.048, eighthSec * 2.8);
+    }
+  }
+
+  _startLaunchScheduler() {
+    if (this._launchTimer) return;
+    if (!this.ctx) return;
+    this._launchPlaying = true;
+    this._launchStep = 0;
+    this._launchNextNoteTime = this.ctx.currentTime + 0.05;
+    const eighthSec = 60 / LAUNCH_THEME.bpm / 2;
+    this._launchTimer = setInterval(() => {
+      if (!this.enabled || !this.launchWanted || document.hidden || !this.ctx || this.ctx.state !== 'running') {
+        return;
+      }
+      if (this._launchNextNoteTime < this.ctx.currentTime - 0.5) {
+        this._launchNextNoteTime = this.ctx.currentTime + 0.04;
+      }
+      while (this._launchNextNoteTime < this.ctx.currentTime + 0.2) {
+        this._scheduleLaunchStep(this._launchStep, this._launchNextNoteTime);
+        this._launchNextNoteTime += eighthSec;
+        this._launchStep = (this._launchStep + 1) % (LAUNCH_THEME.bars.length * 8);
+      }
+    }, 45);
+  }
+
+  _stopLaunchScheduler() {
+    if (this._launchTimer) {
+      clearInterval(this._launchTimer);
+      this._launchTimer = 0;
+    }
+    this._launchPlaying = false;
   }
 }
