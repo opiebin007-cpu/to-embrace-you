@@ -2,15 +2,15 @@
  * Main Entry for 《为了抱住你 · 追光行》 Complete 6-Stage Edition
  */
 
-import { AssetStore } from './engine/assets.js?v=37';
-import { CutscenePlayer } from './engine/cutscene.js?v=37';
-import { RunnerInput } from './engine/input.js?v=37';
-import { RhythmAudio } from './engine/rhythm-audio.js?v=37';
-import { WorldRenderer } from './game/world.js?v=37';
-import { Runner } from './game/runner.js?v=37';
-import { CoinSystem } from './game/coins.js?v=37';
-import { STAGES } from './stages/stages-meta.js?v=37';
-import { StageEngine } from './stages/stage-engine.js?v=37';
+import { AssetStore } from './engine/assets.js?v=38';
+import { CutscenePlayer } from './engine/cutscene.js?v=38';
+import { RunnerInput } from './engine/input.js?v=38';
+import { RhythmAudio } from './engine/rhythm-audio.js?v=38';
+import { WorldRenderer } from './game/world.js?v=38';
+import { Runner } from './game/runner.js?v=38';
+import { CoinSystem } from './game/coins.js?v=38';
+import { STAGES } from './stages/stages-meta.js?v=38';
+import { StageEngine } from './stages/stage-engine.js?v=38';
 
 const $ = (s) => document.querySelector(s);
 const SAVE_KEY = 'embrace_runner_progress_v2';
@@ -39,7 +39,7 @@ const cutscene = new CutscenePlayer({
   unmuteBtn: $('#btn-cutscene-unmute'),
 });
 
-input.bindTouchDeck($('#touch-deck'));
+input.bindTouchDeck($('#touch-deck'), $('.arena-wrap'));
 
 function syncViewportMode() {
   const isMobile = window.matchMedia('(pointer: coarse)').matches

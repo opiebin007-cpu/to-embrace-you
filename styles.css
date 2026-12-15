@@ -11,6 +11,7 @@
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
 }
 
 html, body {
@@ -20,11 +21,19 @@ html, body {
   height: 100%;
   overflow: hidden;
   overscroll-behavior: none;
+  touch-action: manipulation;
   background: var(--bg);
   color: var(--paper);
   font-family: var(--sans);
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input, textarea {
+  user-select: text;
+  -webkit-user-select: text;
+  -webkit-touch-callout: default;
 }
 
 .hidden {
@@ -59,6 +68,10 @@ html, body {
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 #runner-canvas {
@@ -688,6 +701,11 @@ body.is-mobile-ui .chapter-skip-hint {
   gap: 2px;
   cursor: pointer;
   touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  outline: none;
   transition: transform 0.08s ease, background 0.1s ease, border-color 0.1s ease;
 }
 
@@ -705,11 +723,19 @@ body.is-mobile-ui .chapter-skip-hint {
 
 .rhythm-btn strong {
   font-size: 16px;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .rhythm-btn small {
   font-size: 10px;
   opacity: 0.82;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 /* Forced Landscape Stage when mobile opens in portrait */
@@ -721,6 +747,14 @@ body.is-mobile-ui .chapter-skip-hint {
   height: 100dvw;
   transform: translate(-50%, -50%) rotate(90deg);
   transform-origin: center center;
+}
+
+body.is-mobile-ui {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 
 body.is-mobile-ui .desktop-guide {
@@ -757,12 +791,14 @@ body.is-mobile-ui .touch-deck {
   z-index: 25;
   pointer-events: none;
   padding: 0;
+  touch-action: none;
+  -webkit-touch-callout: none;
 }
 
 body.is-mobile-ui .jump-pad {
   position: absolute;
-  left: max(18px, env(safe-area-inset-left, 18px));
-  bottom: max(14px, env(safe-area-inset-bottom, 14px));
+  left: max(22px, calc(env(safe-area-inset-left, 0px) + 16px));
+  bottom: max(30px, calc(env(safe-area-inset-bottom, 0px) + 20px));
   width: 92px;
   height: 92px;
   border-radius: 50%;
@@ -774,12 +810,22 @@ body.is-mobile-ui .jump-pad {
 
 body.is-mobile-ui .right-pads {
   position: absolute;
-  right: max(18px, env(safe-area-inset-right, 18px));
-  bottom: max(14px, env(safe-area-inset-bottom, 14px));
+  right: max(22px, calc(env(safe-area-inset-right, 0px) + 16px));
+  bottom: max(30px, calc(env(safe-area-inset-bottom, 0px) + 20px));
   display: flex;
   align-items: flex-end;
   gap: 12px;
   pointer-events: none;
+}
+
+body.is-mobile-ui #app.force-landscape .jump-pad {
+  left: max(34px, calc(env(safe-area-inset-top, 0px) + 20px));
+  bottom: 26px;
+}
+
+body.is-mobile-ui #app.force-landscape .right-pads {
+  right: max(48px, calc(env(safe-area-inset-bottom, 0px) + 34px));
+  bottom: 26px;
 }
 
 body.is-mobile-ui .shield-pad {

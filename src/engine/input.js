@@ -9,6 +9,8 @@ export class RunnerInput {
     this.keys = new Set();
     this.touchHeld = new Set();
     this.buffers = { jump: 0, shield: 0, slash: 0 };
+    this._resetCallbacks = [];
+    this._gestureGuarded = false;
     this._bindKeyboard();
   }
 
@@ -35,41 +37,158 @@ export class RunnerInput {
 
     window.addEventListener('blur', () => {
       this.keys.clear();
-      this.touchHeld.clear();
+      this.resetTouchState();
+    });
+
+    window.addEventListener('pagehide', () => {
+      this.keys.clear();
+      this.resetTouchState();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        this.keys.clear();
+        this.resetTouchState();
+      }
     });
   }
 
-  bindTouchDeck(container) {
+  resetTouchState() {
+    this.touchHeld.clear();
+    for (const cb of this._resetCallbacks) {
+      cb();
+    }
+  }
+
+  bindTouchDeck(container, arenaEl = null) {
     if (!container) return;
-    const active = new Map();
-    const btns = container.querySelectorAll('[data-action]');
+    const activeTouches = new Map();
+    const activePointers = new Map();
+    const btns = Array.from(container.querySelectorAll('[data-action]'));
+
+    const syncActionHeld = (action, btn) => {
+      let stillHeld = false;
+      for (const rec of activeTouches.values()) {
+        if (rec.action === action) {
+          stillHeld = true;
+          break;
+        }
+      }
+      if (!stillHeld) {
+        for (const rec of activePointers.values()) {
+          if (rec.action === action) {
+            stillHeld = true;
+            break;
+          }
+        }
+      }
+      if (!stillHeld) {
+        this.touchHeld.delete(action);
+        if (btn) btn.classList.remove('active');
+      }
+    };
+
+    const activateAction = (action, btn) => {
+      btn.classList.add('active');
+      if (!this.touchHeld.has(action)) {
+        this.touchHeld.add(action);
+        this.buffers[action] = BUFFER;
+      }
+    };
+
+    this._resetCallbacks.push(() => {
+      activeTouches.clear();
+      activePointers.clear();
+      for (const b of btns) b.classList.remove('active');
+    });
+
+    const stopNative = (e) => {
+      const target = e.target;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
+      e.preventDefault();
+    };
+
+    for (const evt of ['contextmenu', 'selectstart', 'dragstart', 'dblclick']) {
+      container.addEventListener(evt, stopNative, { passive: false });
+    }
+
     for (const btn of btns) {
       const action = btn.dataset.action;
-      const down = (e) => {
+
+      // Primary touch path for mobile browsers & WeChat WKWebView/X5
+      const onTouchStart = (e) => {
+        e.preventDefault();
+        for (const touch of e.changedTouches) {
+          activeTouches.set(touch.identifier, { action, btn });
+        }
+        activateAction(action, btn);
+      };
+
+      const onTouchMove = (e) => {
+        e.preventDefault();
+      };
+
+      const onTouchEnd = (e) => {
+        e.preventDefault();
+        for (const touch of e.changedTouches) {
+          const rec = activeTouches.get(touch.identifier);
+          if (!rec) continue;
+          activeTouches.delete(touch.identifier);
+          syncActionHeld(rec.action, rec.btn);
+        }
+      };
+
+      btn.addEventListener('touchstart', onTouchStart, { passive: false });
+      btn.addEventListener('touchmove', onTouchMove, { passive: false });
+      btn.addEventListener('touchend', onTouchEnd, { passive: false });
+      btn.addEventListener('touchcancel', onTouchEnd, { passive: false });
+
+      // Fallback non-touch pointer path (mouse / pen)
+      const onPointerDown = (e) => {
+        if (e.pointerType === 'touch') return;
         e.preventDefault();
         try { btn.setPointerCapture(e.pointerId); } catch {}
-        active.set(e.pointerId, { action, btn });
-        btn.classList.add('active');
-        if (!this.touchHeld.has(action)) {
-          this.touchHeld.add(action);
-          this.buffers[action] = BUFFER;
-        }
+        activePointers.set(e.pointerId, { action, btn });
+        activateAction(action, btn);
       };
-      const up = (e) => {
-        const rec = active.get(e.pointerId);
+
+      const onPointerUp = (e) => {
+        if (e.pointerType === 'touch') return;
+        const rec = activePointers.get(e.pointerId);
         if (!rec) return;
-        active.delete(e.pointerId);
-        rec.btn.classList.remove('active');
-        let still = false;
-        for (const v of active.values()) {
-          if (v.action === rec.action) still = true;
-        }
-        if (!still) this.touchHeld.delete(rec.action);
+        activePointers.delete(e.pointerId);
+        syncActionHeld(rec.action, rec.btn);
       };
-      btn.addEventListener('pointerdown', down);
-      btn.addEventListener('pointerup', up);
-      btn.addEventListener('pointercancel', up);
-      btn.addEventListener('contextmenu', (e) => e.preventDefault());
+
+      btn.addEventListener('pointerdown', onPointerDown);
+      btn.addEventListener('pointerup', onPointerUp);
+      btn.addEventListener('pointercancel', onPointerUp);
+
+      for (const evt of ['contextmenu', 'selectstart', 'dragstart', 'dblclick']) {
+        btn.addEventListener(evt, stopNative, { passive: false });
+      }
+    }
+
+    const arena = arenaEl || (container.closest ? container.closest('.arena-wrap') : null);
+    if (arena) {
+      const canvas = arena.querySelector('#runner-canvas');
+      if (canvas) {
+        const blockCanvasTouch = (e) => e.preventDefault();
+        for (const evt of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) {
+          canvas.addEventListener(evt, blockCanvasTouch, { passive: false });
+        }
+      }
+      for (const evt of ['contextmenu', 'selectstart', 'dragstart', 'dblclick']) {
+        arena.addEventListener(evt, stopNative, { passive: false });
+      }
+    }
+
+    if (!this._gestureGuarded) {
+      this._gestureGuarded = true;
+      const blockGesture = (e) => e.preventDefault();
+      for (const evt of ['gesturestart', 'gesturechange', 'gestureend']) {
+        document.addEventListener(evt, blockGesture, { passive: false });
+      }
     }
   }
 

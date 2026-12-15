@@ -3,9 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no, email=no">
   <meta name="theme-color" content="#0b1914">
   <title>为了抱住你 · 追光行（六关完整版）</title>
-  <link rel="stylesheet" href="./styles.css?v=37">
+  <link rel="stylesheet" href="./styles.css?v=38">
 </head>
 <body>
   <div id="app" class="app">
@@ -106,16 +110,16 @@
 
         <!-- Mobile Floating Corner Controls (Bottom-Left Jump, Bottom-Right Shield + Slash) -->
         <section id="touch-deck" class="touch-deck hidden" aria-label="手机触控区">
-          <button class="rhythm-btn jump-pad" data-action="jump" type="button">
+          <button class="rhythm-btn jump-pad" data-action="jump" type="button" tabindex="-1" draggable="false">
             <strong>跳跃</strong>
             <small>二段跳</small>
           </button>
           <div class="right-pads">
-            <button class="rhythm-btn shield-pad" data-action="shield" type="button">
+            <button class="rhythm-btn shield-pad" data-action="shield" type="button" tabindex="-1" draggable="false">
               <strong>举盾</strong>
               <small>弹反</small>
             </button>
-            <button id="btn-slash" class="rhythm-btn slash-pad" data-action="slash" type="button">
+            <button id="btn-slash" class="rhythm-btn slash-pad" data-action="slash" type="button" tabindex="-1" draggable="false">
               <strong>挥剑</strong>
               <small>破障</small>
             </button>
@@ -330,6 +334,6 @@
     </section>
   </div>
 
-  <script type="module" src="./src/main.js?v=37"></script>
+  <script type="module" src="./src/main.js?v=38"></script>
 </body>
 </html>
